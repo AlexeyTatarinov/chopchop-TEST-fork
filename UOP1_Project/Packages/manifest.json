@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.alttester.sdk": "file:../../../AltTesterSDK/AltTester-Unity-SDK-NON-GPL-UPM-Package-2.4.1",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.addressables": "2.10.3",
     "com.unity.ai.navigation": "2.0.16",
