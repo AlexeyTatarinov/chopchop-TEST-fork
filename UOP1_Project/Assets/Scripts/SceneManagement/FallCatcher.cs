@@ -7,11 +7,11 @@ public class FallCatcher : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.CompareTag("Player"))
+		if (other.CompareTag("Player") && other.TryGetComponent(out Damageable damageable))
 		{
 			_pathStorage.lastPathTaken = _leadsToPath;
 
-			other.GetComponent<Damageable>().Kill();
+			damageable.Kill();
 		}
 	}
 }
