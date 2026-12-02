@@ -57,9 +57,39 @@ public class Protagonist : MonoBehaviour
 		//...
 	}
 
+	public const float MAX_FALL_DISTANCE = 30f; //Falling further than this below the last walkable ground means the player left the level
+	private CharacterController _characterController;
+	private Vector3 _respawnPosition;
+	private Quaternion _respawnRotation;
+	private float _lastSafeGroundY;
+
+	private void Start()
+	{
+		_characterController = GetComponent<CharacterController>();
+		_respawnPosition = transform.position; //The player is instantiated at the spawn point
+		_respawnRotation = transform.rotation;
+		_lastSafeGroundY = transform.position.y;
+	}
+
 	private void Update()
 	{
 		RecalculateMovement();
+		CatchFallOutOfLevel();
+	}
+
+	private void CatchFallOutOfLevel()
+	{
+		if (_characterController.isGrounded && lastHit != null
+			&& Vector3.Angle(lastHit.normal, Vector3.up) <= _characterController.slopeLimit)
+			_lastSafeGroundY = transform.position.y;
+		else if (transform.position.y < _lastSafeGroundY - MAX_FALL_DISTANCE)
+		{
+			_characterController.enabled = false;
+			transform.SetPositionAndRotation(_respawnPosition, _respawnRotation);
+			_characterController.enabled = true;
+			movementVector = Vector3.zero;
+			_lastSafeGroundY = _respawnPosition.y;
+		}
 	}
 
 	private void RecalculateMovement()
