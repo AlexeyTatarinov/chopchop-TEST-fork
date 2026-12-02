@@ -64,11 +64,14 @@ public class UISettingsController : MonoBehaviour
 		_settingTabFiller.FillTabs(_settingTabsList);
 		_settingTabFiller.ChooseTab += OpenSetting;
 
+		_audioComponent.Setup(_currentSettings.MusicVolume, _currentSettings.SfxVolume, _currentSettings.MasterVolume);
 		OpenSetting(SettingsType.Audio);
 
 	}
 	private void OnDisable()
 	{
+		_audioComponent.ResetVolumes(); // closing the screen drops audio changes that were not saved
+
 		_inputReader.MenuCloseEvent -= CloseScreen;
 		_inputReader.TabSwitched -= SwitchTab;
 
@@ -94,8 +97,7 @@ public class UISettingsController : MonoBehaviour
 			case SettingsType.Graphics:
 				_graphicsComponent.Setup();
 				break;
-			case SettingsType.Audio:
-				_audioComponent.Setup(_currentSettings.MusicVolume, _currentSettings.SfxVolume, _currentSettings.MasterVolume);
+			case SettingsType.Audio: // set up once in OnEnable so pending changes survive tab switches
 				break;
 			default:
 				break;
@@ -133,11 +135,13 @@ public class UISettingsController : MonoBehaviour
 	}
 	public void SaveLaguageSettings(Locale local)
 	{
+		_audioComponent.SaveVolumes(); // Save keeps pending audio changes made on the Audio tab
 		_currentSettings.SaveLanguageSettings(local);
 		SaveSettingsEvent.RaiseEvent();
 	}
 	public void SaveGraphicsSettings(int newResolutionsIndex, int newAntiAliasingIndex, float newShadowDistance, bool fullscreenState)
 	{
+		_audioComponent.SaveVolumes();
 		_currentSettings.SaveGraphicsSettings(newResolutionsIndex, newAntiAliasingIndex, newShadowDistance, fullscreenState);
 		SaveSettingsEvent.RaiseEvent();
 	}
