@@ -34,6 +34,8 @@ public class InventoryManager : MonoBehaviour
 		_equipItemEvent.OnEventRaised -= EquipItemEventRaised;
 		_addItemEvent.OnEventRaised -= AddItem;
 		_removeItemEvent.OnEventRaised -= RemoveItem;
+		_rewardItemEvent.OnEventRaised -= AddItemStack;
+		_giveItemEvent.OnEventRaised -= RemoveItem;
 	}
 
 	private void AddItemWithUIUpdate(ItemSO item)
