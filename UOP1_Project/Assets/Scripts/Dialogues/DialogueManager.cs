@@ -54,7 +54,6 @@ public class DialogueManager : MonoBehaviour
 		_counterDialogue = 0;
 		_counterLine = 0;
 		_inputReader.EnableDialogueInput();
-		_inputReader.AdvanceDialogueEvent -= OnAdvance; // never subscribe twice: a second handler would run on an already finished dialogue
 		_inputReader.AdvanceDialogueEvent += OnAdvance;
 		_currentDialogue = dialogueDataSO;
 
