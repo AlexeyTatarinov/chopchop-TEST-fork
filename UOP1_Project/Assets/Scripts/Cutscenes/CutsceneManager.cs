@@ -38,6 +38,17 @@ public class CutsceneManager : MonoBehaviour
 		_onLineEndedEvent.OnEventRaised += LineEnded ;
 	}
 
+	private void OnDestroy()
+	{
+		_playCutsceneEvent.OnEventRaised -= PlayCutscene;
+		_playDialogueEvent.OnEventRaised -= PlayDialogueFromClip;
+		_pauseTimelineEvent.OnEventRaised -= PauseTimeline;
+		_onLineEndedEvent.OnEventRaised -= LineEnded;
+
+		if (_activePlayableDirector != null)
+			_activePlayableDirector.stopped -= HandleDirectorStopped;
+	}
+
 	void PlayCutscene(PlayableDirector activePlayableDirector)
 	{
 		_inputReader.EnableDialogueInput();

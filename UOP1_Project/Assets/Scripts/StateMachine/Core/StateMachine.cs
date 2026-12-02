@@ -49,6 +49,12 @@ namespace UOP1.StateMachine
 			_currentState.OnStateEnter();
 		}
 
+		private void OnDestroy()
+		{
+			_currentState?.OnStateExit();
+			_currentState = null;
+		}
+
 		public new bool TryGetComponent<T>(out T component) where T : Component
 		{
 			var type = typeof(T);

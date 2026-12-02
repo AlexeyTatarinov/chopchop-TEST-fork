@@ -36,6 +36,13 @@ public class DialogueManager : MonoBehaviour
 		_startDialogue.OnEventRaised += DisplayDialogueData;
 	}
 
+	private void OnDestroy()
+	{
+		_startDialogue.OnEventRaised -= DisplayDialogueData;
+		_makeDialogueChoiceEvent.OnEventRaised -= MakeDialogueChoice;
+		_inputReader.AdvanceDialogueEvent -= OnAdvance;
+	}
+
 	/// <summary>
 	/// Displays DialogueData in the UI, one by one.
 	/// </summary>
