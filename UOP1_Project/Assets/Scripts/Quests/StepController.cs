@@ -75,7 +75,6 @@ public class StepController : MonoBehaviour
 	void StartDialogue()
 	{
 		_startDialogueEvent.RaiseEvent(_currentDialogue);
-		UnsubscribeDialogueEvents(); // StartDialogue is re-entered from win/lose dialogues: avoid stacking handlers
 		_endDialogueEvent.OnEventRaised += EndDialogue;
 		StopConversation();
 		_winDialogueEvent.OnEventRaised += PlayWinDialogue;
@@ -87,24 +86,13 @@ public class StepController : MonoBehaviour
 
 	void EndDialogue(int dialogueType)
 	{
-		UnsubscribeDialogueEvents();
+		_endDialogueEvent.OnEventRaised -= EndDialogue;
+		_winDialogueEvent.OnEventRaised -= PlayWinDialogue;
+		_loseDialogueEvent.OnEventRaised -= PlayLoseDialogue;
 		ResumeConversation();
 		isInDialogue = false;
 		if (dialogueShot)
 			dialogueShot.SetActive(false);
-	}
-
-	private void OnDestroy()
-	{
-		// Channels are ScriptableObjects that outlive the scene: a destroyed controller must not stay subscribed
-		UnsubscribeDialogueEvents();
-	}
-
-	private void UnsubscribeDialogueEvents()
-	{
-		_endDialogueEvent.OnEventRaised -= EndDialogue;
-		_winDialogueEvent.OnEventRaised -= PlayWinDialogue;
-		_loseDialogueEvent.OnEventRaised -= PlayLoseDialogue;
 	}
 
 	void PlayLoseDialogue()
